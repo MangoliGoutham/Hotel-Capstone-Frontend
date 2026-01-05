@@ -1,0 +1,87 @@
+<div class="bookings-container container py-5">
+    <div class="page-header mb-5">
+        <h1>My Bookings</h1>
+        <p class="text-muted">Manage your upcoming and past stays.</p>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state text-center py-5">
+        <div class="spinner"></div>
+        <p>Loading your reservations...</p>
+    </div>
+
+    <div *ngIf="!isLoading && reservations.length === 0" class="empty-state text-center py-5 card">
+        <div class="empty-icon">📅</div>
+        <h3>No bookings yet</h3>
+        <p>You haven't made any reservations. Time for a vacation?</p>
+        <button class="btn btn-primary mt-3" routerLink="/">Find a Hotel</button>
+    </div>
+
+    <div class="reservations-list" *ngIf="!isLoading && reservations.length > 0">
+        <div class="card booking-card mb-4" *ngFor="let res of reservations">
+            <div class="card-body">
+                <div class="booking-header">
+                    <div>
+                        <h4 class="hotel-name">{{ res.hotelName }}</h4>
+                        <span class="booking-id">Reservation #{{ res.reservationNumber }}</span>
+                    </div>
+                    <div class="booking-status">
+                        <span class="badge" [ngClass]="{
+                            'bg-success': res.status === 'Confirmed',
+                            'bg-warning': res.status === 'Pending',
+                            'bg-danger': res.status === 'Cancelled',
+                            'bg-secondary': res.status === 'CheckedIn' || res.status === 'CheckedOut'
+                        }">{{ res.status }}</span>
+                    </div>
+                </div>
+
+                <div class="booking-details my-4">
+                    <div class="detail-item">
+                        <span class="label">Check-in</span>
+                        <span class="value">{{ res.checkInDate | date:'mediumDate' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Check-out</span>
+                        <span class="value">{{ res.checkOutDate | date:'mediumDate' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Room Number</span>
+                        <span class="value">{{ res.roomNumber }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Guests</span>
+                        <span class="value">{{ res.numberOfGuests }} Adults</span>
+                    </div>
+                    <div class="detail-item price">
+                        <span class="label">Total Price</span>
+                        <span class="value">{{ res.totalAmount | currency }}</span>
+                    </div>
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn btn-danger btn-sm" *ngIf="canCancel(res)" (click)="cancelReservation(res.id)"
+                        [disabled]="isCancelling === res.id">
+                        {{ isCancelling === res.id ? 'Cancelling...' : 'Cancel Reservation' }}
+                    </button>
+                    <!-- Simulated Invoice Download -->
+                    <button class="btn btn-secondary btn-sm" (click)="downloadInvoice(res)">
+                        📄 Invoice
+                    </button>
+                    <!-- Bill Payment Button -->
+                    <button class="btn btn-success btn-sm"
+                        *ngIf="bills[res.id] && bills[res.id].paymentStatus === 'Pending'"
+                        (click)="initiatePayment(bills[res.id])">
+                        💳 Pay Bill
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-backdrop" *ngIf="showPaymentModal" (click)="showPaymentModal = false"></div>
+    <div class="payment-modal-wrapper" *ngIf="showPaymentModal">
+        <app-payment [amount]="selectedBill!.totalAmount" (paymentComplete)="processPayment()"
+            (cancel)="showPaymentModal = false">
+        </app-payment>
+    </div>
+</div>

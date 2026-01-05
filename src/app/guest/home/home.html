@@ -1,0 +1,63 @@
+<div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="hero-title animate-fade-in">Find Your Perfect Stay</h1>
+        <p class="hero-subtitle animate-fade-in" style="animation-delay: 0.1s;">Discover Taj hotels and resorts
+            worldwide</p>
+
+        <div class="search-box animate-slide-up">
+            <form (ngSubmit)="search()" class="search-form">
+                <div class="input-group">
+                    <span class="input-icon">📍</span>
+                    <input type="text" [(ngModel)]="searchCity" name="city" class="search-input"
+                        placeholder="Where do you want to go? (e.g., Paris, Tokyo)">
+                </div>
+                <button type="submit" class="btn btn-primary btn-search">Search Hotels</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="section-header text-center mb-5">
+        <h2>Featured Hotels</h2>
+        <div class="divider mx-auto"></div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Finding the best spots for you...</p>
+    </div>
+
+    <div *ngIf="!isLoading && hotels.length === 0" class="empty-state">
+        <div class="empty-icon">🏨</div>
+        <h3>No hotels found</h3>
+        <p>Try searching for a different destination.</p>
+    </div>
+
+    <div class="hotel-grid" *ngIf="!isLoading">
+        <div class="card hotel-card" *ngFor="let hotel of hotels">
+            <div class="card-img-wrapper">
+                <div class="card-img-placeholder">
+                    <span class="hotel-icon">🏨</span>
+                </div>
+                <div class="hotel-rating">
+                    <span class="star">⭐</span> {{ hotel.starRating }}
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h5 class="card-title">{{ hotel.name }}</h5>
+                <p class="card-location">
+                    <span class="icon">📍</span> {{ hotel.city }}, {{ hotel.country }}
+                </p>
+                <p class="card-description">{{ hotel.description || 'Experience luxury and comfort in the heart of the
+                    city.' }}</p>
+
+                <div class="card-footer-actions">
+                    <a [routerLink]="['/hotels', hotel.id]" class="btn btn-primary w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

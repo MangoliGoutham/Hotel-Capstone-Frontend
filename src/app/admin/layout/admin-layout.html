@@ -1,0 +1,57 @@
+<div class="admin-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>Taj Admin</h2>
+        </div>
+        <nav class="nav-links">
+            <!-- Only Admin sees Dashboard -->
+            <a *ngIf="isAdmin" routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <!-- Only Admin sees Manage Hotels -->
+            <a *ngIf="isAdmin" routerLink="/admin/hotels" routerLinkActive="active" class="nav-item">
+                <span class="icon">🏨</span>
+                Manage Hotels
+            </a>
+            <!-- Everyone (Admin + HotelManager) sees Manage Rooms -->
+            <a routerLink="/admin/rooms" routerLinkActive="active" class="nav-item">
+                <span class="icon">🛏️</span>
+                Manage Rooms
+            </a>
+            <!-- Everyone (Admin + HotelManager) sees Staff Management -->
+            <a routerLink="/admin/staff" routerLinkActive="active" class="nav-item">
+                <span class="icon">👥</span>
+                manage staff
+            </a>
+            <!-- Only Admin sees User Management -->
+            <a *ngIf="isAdmin" routerLink="/admin/users" routerLinkActive="active" class="nav-item">
+                <span class="icon">👤</span>
+                Manage Users
+            </a>
+            <!-- Only Admin sees Reports -->
+            <a *ngIf="isAdmin" routerLink="/admin/reports" routerLinkActive="active" class="nav-item">
+                <span class="icon">📈</span>
+                Reports
+            </a>
+            <div class="nav-spacer"></div>
+            <a href="javascript:void(0)" (click)="authService.logout()" class="nav-item logout">
+                <span class="icon">🚪</span>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Admin Portal</h1>
+            <div class="user-profile">
+                <span>Admin User</span>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

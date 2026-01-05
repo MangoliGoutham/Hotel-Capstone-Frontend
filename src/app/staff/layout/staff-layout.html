@@ -1,0 +1,61 @@
+<div class="staff-container" *ngIf="authService.currentUser$ | async as user; else loading">
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>{{ user.role }} Portal</h2>
+        </div>
+        <nav class="nav-links">
+            <a routerLink="/staff/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+
+            <!-- Hotel Manager & Admin Extras -->
+            <ng-container *ngIf="['Admin', 'HotelManager'].includes(user.role)">
+                <div class="nav-section-label">Management</div>
+                <a routerLink="/admin/hotels" class="nav-item" routerLinkActive="active">
+                    <span class="icon">🏨</span>
+                    Hotels
+                </a>
+                <a routerLink="/admin/rooms" class="nav-item" routerLinkActive="active">
+                    <span class="icon">🛏️</span>
+                    Rooms
+                </a>
+            </ng-container>
+
+            <div class="nav-section-label">Operations</div>
+            <a routerLink="/staff/reservations" routerLinkActive="active" class="nav-item">
+                <span class="icon">📅</span>
+                Reservations
+            </a>
+
+            <div class="nav-spacer"></div>
+
+            <a href="javascript:void(0)" (click)="authService.logout()" class="nav-item logout">
+                <span class="icon">🚪</span>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1>Staff Dashboard</h1>
+            <div class="user-profile">
+                <span class="avatar">{{ user.firstName | slice:0:1 }}</span>
+                <span class="name">{{ user.firstName }} {{ user.lastName }}</span>
+                <span class="role-badge">{{ user.role }}</span>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>
+
+<ng-template #loading>
+    <div class="loading-screen">
+        <div class="spinner"></div>
+        <p>Loading Staff Portal...</p>
+    </div>
+</ng-template>

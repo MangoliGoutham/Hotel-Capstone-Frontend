@@ -1,0 +1,44 @@
+<div class="page-header">
+    <h2>Manage Rooms</h2>
+    <a routerLink="/admin/rooms/new" class="btn btn-primary">Add New Room</a>
+</div>
+
+<div class="card">
+    <div *ngIf="isLoading" class="text-center">Loading rooms...</div>
+
+    <div *ngIf="!isLoading && rooms.length === 0" class="text-center">
+        No rooms found. Add one to get started.
+    </div>
+
+    <table *ngIf="!isLoading && rooms.length > 0" class="data-table">
+        <thead>
+            <tr>
+                <th>Room #</th>
+                <th>Type</th>
+                <th>Hotel</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let room of rooms">
+                <td>{{ room.roomNumber }}</td>
+                <td>{{ room.roomType }}</td>
+                <td>{{ room.hotelName }}</td>
+                <td>${{ room.basePrice }}</td>
+                <td>
+                    <span class="badge" [ngClass]="{
+            'available': room.status === 'Available',
+            'occupied': room.status === 'Occupied',
+            'maintenance': room.status === 'Maintenance'
+          }">{{ room.status }}</span>
+                </td>
+                <td class="actions">
+                    <a [routerLink]="['/admin/rooms/edit', room.id]" class="btn-icon edit">✎</a>
+                    <button (click)="deleteRoom(room.id)" class="btn-icon delete">🗑</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

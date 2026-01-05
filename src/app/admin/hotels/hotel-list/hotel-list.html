@@ -1,0 +1,34 @@
+<div class="page-header">
+    <h2>Manage Hotels</h2>
+    <a routerLink="/admin/hotels/new" class="btn btn-primary">Add New Hotel</a>
+</div>
+
+<div class="card">
+    <div *ngIf="isLoading" class="text-center">Loading hotels...</div>
+
+    <div *ngIf="!isLoading && hotels.length === 0" class="text-center">
+        No hotels found. Add one to get started.
+    </div>
+
+    <table *ngIf="!isLoading && hotels.length > 0" class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Rating</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let hotel of hotels">
+                <td>{{ hotel.name }}</td>
+                <td>{{ hotel.city }}, {{ hotel.country }}</td>
+                <td>⭐ {{ hotel.starRating }}</td>
+                <td class="actions">
+                    <a [routerLink]="['/admin/hotels/edit', hotel.id]" class="btn-icon edit">✎</a>
+                    <button (click)="deleteHotel(hotel.id)" class="btn-icon delete">🗑</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

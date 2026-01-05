@@ -1,0 +1,47 @@
+<div class="auth-container animate-fade-in">
+  <div class="card auth-card">
+    <h2 class="text-center mb-4">Welcome Back</h2>
+    
+    <div *ngIf="errorMessage" class="error-alert mb-2">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group mb-2">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="credentials.email" 
+          required 
+          email
+          placeholder="Enter your email"
+          class="form-control"
+        >
+      </div>
+
+      <div class="form-group mb-4">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="credentials.password" 
+          required
+          placeholder="Enter your password"
+          class="form-control"
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="!loginForm.form.valid || isLoading">
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading">Signing In...</span>
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      <p class="text-muted">Don't have an account? <a routerLink="/auth/register" class="link">Register here</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<div class="dashboard-container animate-fade-in">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div class="stat-icon">🏨</div>
+            <div class="stat-info">
+                <h3>Total Hotels</h3>
+                <p class="stat-value">{{ isLoading ? '...' : stats.totalHotels }}</p>
+            </div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-icon">🛏️</div>
+            <div class="stat-info">
+                <h3>Total Rooms</h3>
+                <p class="stat-value">{{ isLoading ? '...' : stats.totalRooms }}</p>
+            </div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <h3>Active Bookings</h3>
+                <p class="stat-value">{{ isLoading ? '...' : stats.activeBookings }}</p>
+            </div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <h3>Revenue</h3>
+                <p class="stat-value">{{ isLoading ? '...' : (stats.totalRevenue | currency) }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions & Recent Activity -->
+    <div class="dashboard-grid">
+        <div class="card recent-activity">
+            <h3>Recent Bookings</h3>
+            <div class="activity-list" *ngIf="!isLoading">
+                <div class="activity-item" *ngFor="let res of recentReservations">
+                    <div class="activity-icon"
+                        [class.confirmed]="res.status === 'Confirmed' || res.status === 'CheckedIn'"
+                        [class.pending]="res.status === 'Pending'">
+                        {{ (res.status === 'Confirmed' || res.status === 'CheckedIn') ? '✓' : '⏳' }}
+                    </div>
+                    <div class="activity-details">
+                        <p class="activity-title">#{{ res.reservationNumber }} - {{ res.userName }}</p>
+                        <p class="activity-time">{{ res.checkInDate | date:'mediumDate' }} ({{ res.hotelName }})</p>
+                    </div>
+                    <div class="activity-amount">{{ res.totalAmount | currency }}</div>
+                </div>
+                <div *ngIf="recentReservations.length === 0" class="text-muted text-center p-3">
+                    No recent bookings found.
+                </div>
+            </div>
+            <div *ngIf="isLoading" class="p-3 text-center">Loading...</div>
+        </div>
+
+        <div class="card quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+                <button routerLink="/admin/hotels/new" class="btn btn-primary w-100 mb-2">Add New Hotel</button>
+                <button routerLink="/admin/rooms/new" class="btn btn-primary w-100 mb-2">Add New Room</button>
+            </div>
+        </div>
+    </div>
+</div>
